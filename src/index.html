@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Estudio AWS Developer Associate</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="slideshow-container">
+
+        <!-- Slide 1: Title -->
+        <div class="slide">
+            <h1>Guía de Estudio</h1>
+            <h2>AWS Certified Developer - Associate</h2>
+            <p class="subtitle">Una presentación de los servicios clave</p>
+        </div>
+
+        <!-- Slide 2: IAM -->
+        <div class="slide">
+            <h2><span class="slide-num">1</span>AWS IAM</h2>
+            <p><strong>Identity and Access Management</strong></p>
+            <ul>
+                <li>Gestiona el acceso a servicios y recursos de AWS de forma segura.</li>
+                <li><strong>Principio de Privilegio Mínimo:</strong> Otorgar solo los permisos necesarios.</li>
+                <li><strong>Roles de IAM:</strong> La forma más segura de dar permisos a servicios de AWS (ej: una EC2).</li>
+                <li><strong>Herramientas Clave:</strong> Access Advisor (identificar permisos no usados) y Credentials Report (auditoría).</li>
+            </ul>
+        </div>
+
+        <!-- Slide 3: EC2 -->
+        <div class="slide">
+            <h2><span class="slide-num">2</span>EC2 - Elastic Compute Cloud</h2>
+            <p><strong>Servidores Virtuales en la Nube (IaaS)</strong></p>
+            <ul>
+                <li><strong>Tipos de Instancia:</strong> Propósito General, Optimizadas para Cómputo, Memoria, etc.</li>
+                <li><strong>Security Groups:</strong> Firewall a nivel de instancia (Stateful).</li>
+                <li><strong>Opciones de Compra:</strong> On-Demand (flexible), Reserved (ahorro a largo plazo), Spot (económico, interrumpible).</li>
+                <li><strong>Almacenamiento:</strong> EBS (persistente, en red), Instance Store (efímero, ultra rápido).</li>
+            </ul>
+        </div>
+
+        <!-- Slide 4: S3 -->
+        <div class="slide">
+            <h2><span class="slide-num">3</span>S3 - Simple Storage Service</h2>
+            <p><strong>Almacenamiento de Objetos Escalable</strong></p>
+            <ul>
+                <li><strong>Conceptos:</strong> Buckets (nombre global único) y Objetos (archivos).</li>
+                <li><strong>Clases de Almacenamiento:</strong> Standard (acceso frecuente), IA (poco frecuente), Glacier (archivado).</li>
+                <li><strong>Seguridad:</strong> Políticas de IAM y de Bucket, Cifrado, URLs Prefirmadas.</li>
+                <li><strong>Lifecycle Rules:</strong> Transiciona o elimina objetos automáticamente para ahorrar costos.</li>
+            </ul>
+        </div>
+
+        <!-- Slide 5: VPC -->
+        <div class="slide">
+            <h2><span class="slide-num">4</span>VPC - Virtual Private Cloud</h2>
+            <p><strong>Tu Propia Red Aislada en AWS</strong></p>
+            <ul>
+                <li><strong>Componentes:</strong> Subredes (públicas/privadas), Route Tables, Internet/NAT Gateways.</li>
+                <li><strong>Security Group (Stateful):</strong> Actúa a nivel de instancia (firewall del apartamento).</li>
+                <li><strong>Network ACL (Stateless):</strong> Actúa a nivel de subred (guardia del barrio). Permite y deniega reglas.</li>
+                <li><strong>VPC Endpoints:</strong> Permiten conectar con servicios de AWS de forma privada.</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 6: ELB & ASG -->
+        <div class="slide">
+            <h2><span class="slide-num">5</span>ELB & Auto Scaling Groups</h2>
+            <p><strong>Alta Disponibilidad y Elasticidad</strong></p>
+            <ul>
+                <li><strong>ALB (Application Load Balancer):</strong> Capa 7 (HTTP), ideal para microservicios y enrutamiento avanzado.</li>
+                <li><strong>NLB (Network Load Balancer):</strong> Capa 4 (TCP/UDP), para rendimiento extremo y baja latencia.</li>
+                <li><strong>Auto Scaling Groups (ASG):</strong> Añade (scale-out) o elimina (scale-in) instancias EC2 automáticamente según la demanda.</li>
+                <li><strong>Políticas de Escalado:</strong> Target Tracking (ej: CPU al 50%) es la más común.</li>
+            </ul>
+        </div>
+
+        <!-- Slide 7: Route 53 -->
+        <div class="slide">
+            <h2><span class="slide-num">6</span>Route 53</h2>
+            <p><strong>Servicio de DNS Gestionado</strong></p>
+            <ul>
+                <li>Traduce nombres de dominio a IPs. Único servicio con 100% SLA.</li>
+                <li><strong>Alias Record vs CNAME:</strong> Alias es una extensión de AWS para apuntar a recursos de AWS (como un ELB) y puede usarse en el dominio raíz (Zone Apex).</li>
+                <li><strong>Políticas de Enrutamiento:</strong> Simple, Weighted (pruebas A/B), Latency (rendimiento), Failover (DR), Geolocation (localización).</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 8: CloudFront -->
+        <div class="slide">
+            <h2><span class="slide-num">7</span>CloudFront</h2>
+            <p><strong>Red de Entrega de Contenido (CDN)</strong></p>
+            <ul>
+                <li>Cachea tu contenido en ubicaciones de borde (Edge Locations) para baja latencia global.</li>
+                <li><strong>OAI / OAC:</strong> Restringe el acceso a un bucket de S3 para que solo se pueda a través de CloudFront.</li>
+                <li><strong>Signed URLs / Cookies:</strong> Para servir contenido privado de forma segura.</li>
+                <li><strong>Cache Behaviors:</strong> Permiten diferentes configuraciones de caché y origen para diferentes rutas de URL.</li>
+            </ul>
+        </div>
+
+        <!-- Slide 9: RDS & Aurora -->
+        <div class="slide">
+            <h2><span class="slide-num">8</span>RDS & Aurora</h2>
+            <p><strong>Bases de Datos Relacionales Gestionadas</strong></p>
+            <ul>
+                <li><strong>RDS:</strong> Soporta motores populares (PostgreSQL, MySQL, etc.).</li>
+                <li><strong>Read Replicas (Escalabilidad) vs Multi-AZ (Disponibilidad):</strong> Concepto clave.</li>
+                <li><strong>Aurora:</strong> Base de datos de AWS compatible con MySQL/PostgreSQL, con mayor rendimiento y disponibilidad. Almacena 6 copias de tus datos en 3 AZs.</li>
+                <li><strong>RDS Proxy:</strong> Gestiona pools de conexiones, ideal para Lambdas.</li>
+            </ul>
+        </div>
+
+        <!-- Slide 10: DynamoDB -->
+        <div class="slide">
+            <h2><span class="slide-num">9</span>DynamoDB</h2>
+            <p><strong>Base de Datos NoSQL Clave-Valor Gestionada</strong></p>
+            <ul>
+                <li>Rendimiento de milisegundos a cualquier escala.</li>
+                <li><strong>Modos de Capacidad:</strong> Provisionado (cargas predecibles) y On-Demand (cargas impredecibles).</li>
+                <li><strong>GSI (Global Secondary Index):</strong> Permite crear patrones de acceso adicionales a tus datos.</li>
+                <li><strong>DynamoDB Streams:</strong> Captura cambios en los datos y puede disparar funciones Lambda.</li>
+            </ul>
+        </div>
+
+        <!-- Slide 11: Lambda -->
+        <div class="slide">
+            <h2><span class="slide-num">10</span>AWS Lambda</h2>
+            <p><strong>Cómputo Serverless Basado en Eventos</strong></p>
+            <ul>
+                <li>Ejecuta código sin gestionar servidores. Pagas por invocación y duración.</li>
+                <li><strong>Execution Role:</strong> Rol de IAM que le da permisos a tu función para acceder a otros servicios de AWS.</li>
+                <li><strong>Triggers Comunes:</strong> API Gateway, S3, SQS, DynamoDB Streams.</li>
+                <li><strong>Acceso a VPC:</strong> Para acceder a recursos privados como RDS. Requiere un NAT Gateway para salida a internet.</li>
+            </ul>
+        </div>
+
+        <!-- Slide 12: API Gateway -->
+        <div class="slide">
+            <h2><span class="slide-num">11</span>API Gateway</h2>
+            <p><strong>Crea, Publica y Protege APIs</strong></p>
+            <ul>
+                <li>Actúa como puerta de entrada para backends como Lambda.</li>
+                <li><strong>HTTP API (rápida y barata) vs REST API (más funciones).</strong></li>
+                <li><strong>Seguridad:</strong> Se puede proteger con IAM, Autorizadores Lambda (para tokens JWT), o Grupos de Usuarios de Cognito.</li>
+                <li><strong>CORS:</strong> Necesario si tu API es llamada desde un frontend web en otro dominio.</li>
+            </ul>
+        </div>
+
+        <!-- Slide 13: Step Functions -->
+        <div class="slide">
+            <h2><span class="slide-num">12</span>Step Functions</h2>
+            <p><strong>Orquestación de Flujos de Trabajo Serverless</strong></p>
+            <ul>
+                <li>Coordina múltiples servicios de AWS (Lambdas, ECS, etc.) en una máquina de estados visual.</li>
+                <li><strong>Standard Workflow:</strong> Larga duración (hasta 1 año), duradero. Para procesos de negocio.</li>
+                <li><strong>Express Workflow:</strong> Corta duración (hasta 5 min), alto volumen. Para streaming de datos.</li>
+                <li>Maneja reintentos y errores de forma nativa.</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 14: CI/CD -->
+        <div class="slide">
+            <h2><span class="slide-num">13-17</span>CodeSuite - CI/CD</h2>
+            <p><strong>Integración y Despliegue Continuo</strong></p>
+            <ul>
+                <li><strong>CodeCommit:</strong> Repositorio Git privado.</li>
+                <li><strong>CodeBuild:</strong> Compila y prueba el código (usa `buildspec.yml`).</li>
+                <li><strong>CodeDeploy:</strong> Despliega el código a EC2, Lambda, ECS (usa `appspec.yml`).</li>
+                <li><strong>CodePipeline:</strong> Orquesta todo el proceso (Source -> Build -> Deploy).</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 15: CloudWatch & X-Ray -->
+        <div class="slide">
+            <h2><span class="slide-num">18-19</span>CloudWatch & X-Ray</h2>
+            <p><strong>Monitoreo y Observabilidad</strong></p>
+            <ul>
+                <li><strong>CloudWatch:</strong> Métricas, Alarmas, Logs y Eventos (EventBridge).</li>
+                <li><strong>CloudWatch Agent:</strong> Para enviar logs y métricas custom desde EC2.</li>
+                <li><strong>Metric Filters:</strong> Permiten crear alarmas basadas en el contenido de los logs.</li>
+                <li><strong>X-Ray:</strong> rastreo distribuido para analizar y depurar microservicios, identificando cuellos de botella.</li>
+            </ul>
+        </div>
+
+        <!-- Slide 16: Security -->
+        <div class="slide">
+            <h2><span class="slide-num">20</span>Seguridad Adicional</h2>
+            <p><strong>Identidad y Secretos</strong></p>
+            <ul>
+                <li><strong>Cognito:</strong> Autenticación y administración de usuarios para tus apps.</li>
+                <li><strong>Secrets Manager:</strong> Para almacenar y **rotar automáticamente** secretos como credenciales de bases de datos.</li>
+                <li><strong>SSM Parameter Store:</strong> Para almacenar configuración y secretos. Más barato que Secrets Manager, pero sin rotación automática.</li>
+            </ul>
+        </div>
+
+        <!-- Last Slide -->
+        <div class="slide">
+            <h1>Fin</h1>
+            <p>¡Mucha suerte en el examen!</p>
+        </div>
+
+    </div>
+
+    <button id="prevBtn" class="nav-btn">‹</button>
+    <button id="nextBtn" class="nav-btn">›</button>
+
+    <div id="slide-counter"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

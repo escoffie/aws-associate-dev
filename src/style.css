@@ -1,0 +1,144 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #121212;
+    color: #e0e0e0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#slideshow-container {
+    width: 90vw;
+    height: 90vh;
+    max-width: 1200px;
+    max-height: 800px;
+    position: relative;
+    border: 1px solid #333;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    background-color: #1e1e1e;
+}
+
+.slide {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 60px;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    box-sizing: border-box;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.slide.active-slide {
+    display: flex;
+    opacity: 1;
+}
+
+.slide h1 {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    color: #bb86fc;
+}
+
+.slide h2 {
+    font-size: 2.8rem;
+    margin-bottom: 25px;
+    color: #03dac6;
+    border-bottom: 2px solid #03dac6;
+    padding-bottom: 10px;
+}
+
+.slide p {
+    font-size: 1.5rem;
+    line-height: 1.6;
+    max-width: 80%;
+}
+.slide .subtitle {
+    font-size: 1.8rem;
+    color: #cfcfcf;
+}
+
+
+.slide ul {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    max-width: 80%;
+    font-size: 1.4rem;
+}
+
+.slide ul li {
+    margin-bottom: 20px;
+    line-height: 1.7;
+    position: relative;
+    padding-left: 30px;
+}
+
+.slide ul li::before {
+    content: '»';
+    color: #03dac6;
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+.slide .slide-num {
+    background-color: #bb86fc;
+    color: #121212;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: inline-block;
+    line-height: 40px;
+    text-align: center;
+    font-size: 1.5rem;
+    margin-right: 15px;
+}
+
+strong {
+    color: #fcfcfc;
+}
+
+.nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #fff;
+    font-size: 3rem;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 100;
+    transition: background-color 0.3s;
+}
+
+.nav-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+#prevBtn {
+    left: 10px;
+}
+
+#nextBtn {
+    right: 10px;
+}
+
+#slide-counter {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    font-size: 1.2rem;
+    color: #888;
+}
